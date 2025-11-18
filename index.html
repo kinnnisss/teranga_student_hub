@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teranga Student Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">Teranga <span>Student Hub</span></div>
+    <nav class="main-nav">
+      <a href="#" data-section="home" class="nav-link active">Accueil</a>
+      <a href="#" data-section="logements" class="nav-link">Logements</a>
+      <a href="#" data-section="transports" class="nav-link">Transports</a>
+      <a href="#" data-section="universites" class="nav-link">Universités</a>
+      <a href="#" data-section="packs" class="nav-link">Packs</a>
+      <a href="#" data-section="contact" class="nav-link">Contact & À propos</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+        <!-- ACCUEIL -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Plateforme d’accueil étudiant au Sénégal</p>
+          <h1>Arriver sereinement à Dakar pour étudier, sans stress ni mauvaises surprises.</h1>
+          <p>
+            Teranga Student Hub t’aide à trouver un logement vérifié, un transport sécurisé
+            depuis l’aéroport ou la gare, et à découvrir les écoles proches de ton futur quartier.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary" data-section-target="logements">Trouver un logement vérifié</button>
+            <button class="btn secondary" data-section-target="transports">Réserver un transport sécurisé</button>
+          </div>
+          <div class="hero-badges">
+            <span class="hero-badge">Étudiants des régions</span>
+            <span class="hero-badge">Étudiants étrangers</span>
+            <span class="hero-badge">Parents rassurés</span>
+          </div>
+        </div>
+        <div class="hero-highlight">
+          <h2>Ce que Teranga Student Hub t’apporte</h2>
+          <ul>
+            <li>Des <strong>logements vérifiés</strong> dans les zones étudiantes</li>
+            <li>Des <strong>taxis partenaires</strong> à tarif fixe et connu à l’avance</li>
+            <li>Une <strong>orientation</strong> vers des écoles et universités proches</li>
+            <li>Un <strong>accompagnement humain</strong> (guides & support WhatsApp)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bloc "Pour qui ?" -->
+      <section class="home-sub">
+        <h2>Pour qui est pensée la plateforme&nbsp;?</h2>
+        <div class="home-grid">
+          <article class="home-card">
+            <h3>Étudiants des régions</h3>
+            <p>
+              Tu quittes ta ville pour venir étudier à Dakar ou Thiès&nbsp;? On t’aide à te loger
+              sans te faire arnaquer et à comprendre rapidement ton nouvel environnement.
+            </p>
+          </article>
+          <article class="home-card">
+            <h3>Étudiants étrangers</h3>
+            <p>
+              Tu arrives au Sénégal pour la première fois&nbsp;? Nous te proposons des options
+              de logement, de transport et d’écoles adaptées à ton budget et à ton projet.
+            </p>
+          </article>
+          <article class="home-card">
+            <h3>Parents & accompagnants</h3>
+            <p>
+              Tu veux être sûr que ton enfant arrive dans de bonnes conditions&nbsp;?
+              Teranga Student Hub te donne de la visibilité, de la transparence et de la confiance.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bloc "Comment ça marche ?" -->
+      <section class="home-sub">
+        <h2>Comment ça marche&nbsp;?</h2>
+        <ol class="home-steps">
+          <li>
+            <strong>1. Tu expliques ton besoin</strong><br />
+            Ville, budget, type de logement, trajet et centre d’intérêt (écoles, quartiers…)
+          </li>
+          <li>
+            <strong>2. Tu explores les propositions</strong><br />
+            Logements vérifiés, taxis partenaires, écoles & universités correspondantes.
+          </li>
+          <li>
+            <strong>3. Tu réserves et tu te laisses guider</strong><br />
+            Tu choisis un logement, un transport, et tu reçois nos conseils pratiques.
+          </li>
+          <li>
+            <strong>4. Tu arrives sereinement</strong><br />
+            Tu es accueilli dans un environnement préparé pour toi, sans mauvaises surprises.
+          </li>
+        </ol>
+      </section>
+    </section>
+
+
+    <!-- LOGEMENTS -->
+    <section id="logements" class="section">
+      <h2>Recherche de logements vérifiés</h2>
+      <p class="section-intro">
+        Filtre les logements par ville ou par budget pour trouver une option sécurisée
+        et adaptée à ton profil.
+      </p>
+
+      <form id="form-logements" class="filter-form">
+        <input type="text" id="logement-ville" placeholder="Ville ou quartier (ex: Dakar, Point E)" />
+        <input type="number" id="logement-budget" placeholder="Budget max / mois (CFA)" min="0" />
+        <button type="submit" class="btn primary">Rechercher</button>
+        <button type="button" id="reset-logements" class="btn ghost">Réinitialiser</button>
+      </form>
+
+      <div id="logements-resultats" class="cards-grid">
+        <!-- Cartes logements générées par JS -->
+      </div>
+    </section>
+
+    <!-- TRANSPORTS -->
+    <section id="transports" class="section">
+      <h2>Recherche de transport sécurisé</h2>
+      <p class="section-intro">
+        Choisis un taxi partenaire fiable pour ton trajet aéroport → logement, avec tarifs clairs.
+      </p>
+
+      <form id="form-transports" class="filter-form">
+        <select id="transport-type">
+          <option value="">Type de trajet</option>
+          <option value="aeroport">Aéroport → Logement</option>
+          <option value="gare">Gare routière → Logement</option>
+        </select>
+        <select id="transport-ville">
+          <option value="">Ville / Zone</option>
+          <option value="Dakar">Dakar</option>
+          <option value="Thiès">Thiès</option>
+        </select>
+        <button type="submit" class="btn primary">Voir les options</button>
+        <button type="button" id="reset-transports" class="btn ghost">Réinitialiser</button>
+      </form>
+
+      <div id="transports-resultats" class="cards-grid">
+        <!-- Cartes taxis générées par JS -->
+      </div>
+    </section>
+
+    <!-- UNIVERSITÉS -->
+    <section id="universites" class="section">
+      <h2>Découvrir les universités & écoles</h2>
+      <p class="section-intro">
+        Explore des écoles et universités par ville et par domaine (informatique, business, santé, etc.).
+      </p>
+
+      <form id="form-universites" class="filter-form">
+        <input type="text" id="universite-ville" placeholder="Ville (ex: Dakar)" />
+        <select id="universite-domaine">
+          <option value="">Domaine</option>
+          <option value="Informatique">Informatique</option>
+          <option value="Business">Business</option>
+          <option value="Ingénierie">Ingénierie</option>
+        </select>
+        <button type="submit" class="btn primary">Rechercher</button>
+        <button type="button" id="reset-universites" class="btn ghost">Réinitialiser</button>
+      </form>
+
+      <div id="universites-resultats" class="cards-grid">
+        <!-- Cartes universités générées par JS -->
+      </div>
+    </section>
+
+    <!-- PACKS -->
+    <section id="packs" class="section">
+      <h2>Nos packs d’accueil</h2>
+      <p class="section-intro">
+        Combine logement, transport et accompagnement selon ton niveau de besoin et ton budget.
+      </p>
+
+      <div id="packs-list" class="cards-grid">
+        <!-- Packs générés par JS -->
+      </div>
+    </section>
+
+    <!-- CONTACT & A PROPOS -->
+    <section id="contact" class="section">
+      <div class="split">
+        <div class="split-block">
+          <h2>À propos de Teranga Student Hub</h2>
+          <p>
+  Teranga Student Hub est une plateforme pensée par des étudiants sénégalais pour 
+  accompagner chaque nouvel arrivant dans son installation. Notre mission est simple : 
+  offrir un accueil serein, humain et transparent à tous ceux qui viennent étudier au Sénégal.
+</p>
+
+<p>
+  Que tu arrives de l’étranger ou d’une région du pays, nous t’aidons à trouver 
+  un logement vérifié, un transport fiable et des écoles adaptées à ton projet. 
+  Nous croyons en une expérience d’arrivée sans stress, fondée sur la confiance, 
+  la sécurité et l’esprit de la Teranga.
+</p>
+
+<ul class="about-list">
+  <li>Logements vérifiés et adaptés aux étudiants</li>
+  <li>Taxis partenaires fiables et tarifs clairs</li>
+  <li>Orientation vers des écoles et universités proches</li>
+  <li>Accompagnement humain, disponible et bienveillant</li>
+</ul>
+
+        </div>
+        <div class="split-block">
+          <h2>Contact</h2>
+<form id="form-contact" class="contact-form-modern">
+
+  <div class="form-row">
+    <input type="text" id="contact-nom" placeholder="Nom complet" required />
+    <input type="email" id="contact-email" placeholder="Email" required />
+  </div>
+
+  <div class="form-row">
+    <input type="text" id="contact-phone" placeholder="Téléphone (WhatsApp)" required />
+    <select id="contact-statut" required>
+      <option value="">Vous êtes...</option>
+      <option value="etudiant-region">Étudiant venant d’une région</option>
+      <option value="etudiant-etranger">Étudiant étranger</option>
+      <option value="parent">Parent / tuteur</option>
+      <option value="autre">Autre</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <select id="contact-type" required>
+      <option value="">Type de demande</option>
+      <option value="logement">Recherche de logement</option>
+      <option value="transport">Transport</option>
+      <option value="universite">Orientation universitaire</option>
+      <option value="pack">Pack d’accueil</option>
+      <option value="autre">Autre</option>
+    </select>
+
+    <input type="text" id="contact-ville" placeholder="Ville concernée (ex : Dakar)" />
+  </div>
+
+  <input type="number" id="contact-budget" class="single-input" placeholder="Budget (optionnel)" min="0" />
+
+  <textarea id="contact-message" rows="4" class="single-input" placeholder="Expliquez-nous votre situation"></textarea>
+
+  <button type="submit" class="btn contact-btn-modern">Envoyer ma demande</button>
+</form>
+
+          <p class="contact-info">
+            Ou écris-nous directement sur WhatsApp : <strong>+221 xx xxx xx xx</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>Teranga Student Hub</h3>
+        <p>
+          Une plateforme d’accueil pensée par des étudiants, pour accompagner chaque arrivée au Sénégal&nbsp;:
+          logement, transport, orientation et intégration.
+        </p>
+      </div>
+      <div class="footer-col footer-col-nav">
+        <h4>Découvrir la plateforme</h4>
+        <div class="footer-nav-grid">
+          <button class="footer-link" data-section-target="home">Accueil</button>
+          <button class="footer-link" data-section-target="logements">Logements</button>
+          <button class="footer-link" data-section-target="transports">Transports</button>
+          <button class="footer-link" data-section-target="universites">Universités</button>
+          <button class="footer-link" data-section-target="packs">Nos packs</button>
+          <button class="footer-link" data-section-target="contact">Contact & À propos</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Restons en contact</h4>
+        <p>WhatsApp : <strong>+221 xx xxx xx xx</strong></p>
+        <p>Email : <strong>contact@terangahub.sn</strong></p>
+        <button class="btn footer-btn" data-section-target="contact">
+          Écrire à l’équipe
+        </button>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Teranga Student Hub — Projet étudiant ISM</p>
+  </footer>
+
+
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
